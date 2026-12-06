@@ -31,10 +31,12 @@ public class NodoBayesiano {
     }
 
     public String getNombre() {
+
         return nombre;
     }
 
     public List<String> getEstados() {
+
         return new ArrayList<>(estados);
     }
 }
