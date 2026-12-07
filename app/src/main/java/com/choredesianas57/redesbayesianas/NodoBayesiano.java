@@ -16,27 +16,21 @@ public class NodoBayesiano {
     }
 
     public void agregarEstado(String estado) {
-
         if (estado == null || estado.trim().isEmpty()) {
             throw new IllegalArgumentException("El estado no puede estar vacío");
         }
-
         String nuevoEstado = estado.trim();
-
         if (estados.contains(nuevoEstado)) {
             throw new IllegalArgumentException("El estado ya existe");
         }
-
         estados.add(nuevoEstado);
     }
 
     public String getNombre() {
-
         return nombre;
     }
 
     public List<String> getEstados() {
-
         return new ArrayList<>(estados);
     }
 }

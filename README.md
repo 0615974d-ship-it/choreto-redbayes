@@ -26,14 +26,23 @@ Proyecto en desarrollo.
 
 Actualmente se encuentra implementada la estructura
 de la red bayesiana, la administración de tablas de
-probabilidad condicional (CPT) y las operaciones
-matemáticas sobre factores probabilísticos.
+probabilidad condicional (CPT), las operaciones
+matemáticas sobre factores probabilísticos y el motor
+de inferencia mediante eliminación de variables.
 
-La implementación cuenta con 62 pruebas unitarias
+El motor permite realizar consultas probabilísticas
+con y sin evidencia, incluyendo múltiples variables
+observadas.
+
+La implementación cuenta con 84 pruebas unitarias
 ejecutadas exitosamente mediante JUnit 4.
 
-La siguiente etapa corresponde al desarrollo del
-motor de inferencia mediante eliminación de variables.
+Se han comprobado redes bayesianas de 3, 4, 5, 6 y
+10 nodos a nivel del motor de inferencia.
+
+La siguiente etapa corresponde al desarrollo de
+la interfaz gráfica de la aplicación Android.
+
 
 ## Arquitectura del proyecto
 
@@ -112,6 +121,30 @@ Funcionalidades:
 - Detección de desbordamiento durante la normalización.
 
 
+### MotorInferencia.java
+
+Clase encargada de realizar consultas probabilísticas
+mediante el algoritmo de eliminación de variables.
+
+Funcionalidades:
+
+- Validación de redes y consultas probabilísticas.
+- Validación de variables y estados de evidencia.
+- Verificación de tablas CPT completas.
+- Conversión automática de CPT a factores.
+- Reducción de factores mediante evidencia.
+- Multiplicación de factores relacionados.
+- Eliminación de variables ocultas.
+- Normalización de resultados.
+- Consultas sin evidencia.
+- Consultas con múltiples evidencias.
+- Consultas sobre variables observadas.
+- Detección de evidencias de probabilidad cero.
+- Soporte de variables con múltiples estados.
+- Generación de distribuciones de probabilidad.
+- Conservación de la estructura y CPT originales.
+
+
 ### MainActivity.java
 
 Clase correspondiente a la actividad principal de la aplicación Android.
@@ -131,16 +164,18 @@ Las pruebas unitarias se realizan mediante JUnit 4.
 | TablaCPTTest | 10 | 0 |
 | IntegracionCPTTest | 5 | 0 |
 | FactorTest | 30 | 0 |
-| Total | 62 | 0 |
+| MotorInferenciaTest | 22 | 0 |
+| Total | 84 | 0 |
+
 
 ### Último resultado verificado
 
-- Pruebas ejecutadas: 62.
-- Pruebas exitosas: 62.
+- Pruebas ejecutadas: 84.
+- Pruebas exitosas: 84.
 - Pruebas fallidas: 0.
 - Pruebas omitidas: 0.
 - Porcentaje de éxito: 100%.
-- Duración reportada: 0.860 segundos.
+- Duración reportada: 0.873 segundos.
 
 
 ### Pruebas de factores probabilísticos
@@ -159,6 +194,40 @@ Las pruebas unitarias se realizan mediante JUnit 4.
 Las pruebas comprueban operaciones válidas,
 manejo de excepciones, protección de datos,
 factores escalares y validaciones numéricas.
+
+
+### Pruebas del motor de inferencia
+
+| Categoría | Pruebas | Fallos |
+|---|---:|---:|
+| Validaciones y excepciones | 6 | 0 |
+| Consultas probabilísticas | 6 | 0 |
+| Evidencias imposibles | 2 | 0 |
+| Estructuras especiales | 2 | 0 |
+| Redes de diferentes tamaños | 4 | 0 |
+| Variables con más de dos estados | 1 | 0 |
+| Consultas consecutivas | 1 | 0 |
+| Total | 22 | 0 |
+
+Las pruebas verifican los resultados del algoritmo
+de eliminación de variables mediante valores
+calculados matemáticamente.
+
+### Validación de redes bayesianas
+
+| Cantidad de nodos | Resultado |
+|---:|---|
+| 3 | Exitoso |
+| 4 | Exitoso |
+| 5 | Exitoso |
+| 6 | Exitoso |
+| 10 | Exitoso |
+
+Las validaciones se realizaron mediante pruebas
+unitarias del motor de inferencia.
+
+La validación desde la interfaz gráfica permanece
+pendiente de desarrollo.
 
 
 ## Ejecución de pruebas
@@ -203,8 +272,8 @@ xdg-open app/build/reports/tests/testDebugUnitTest/index.html
 - [x] Normalización de factores.
 - [x] Manejo de factores escalares.
 - [x] Pruebas unitarias de factores.
-- [ ] Algoritmo de eliminación de variables.
-- [ ] Consultas probabilísticas con evidencia.
+- [x] Algoritmo de eliminación de variables.
+- [x] Consultas probabilísticas con evidencia.
 - [ ] Interfaz gráfica de construcción de redes.
 - [ ] Visualización gráfica de nodos y arcos.
 - [ ] Importación y exportación de redes.
