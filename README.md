@@ -165,7 +165,8 @@ Las pruebas unitarias se realizan mediante JUnit 4.
 | IntegracionCPTTest | 5 | 0 |
 | FactorTest | 30 | 0 |
 | MotorInferenciaTest | 22 | 0 |
-| Total | 84 | 0 |
+| InferenciaConjuntaTest| 3 | 0 |
+| Total | 87 | 0 |
 
 
 ### Último resultado verificado

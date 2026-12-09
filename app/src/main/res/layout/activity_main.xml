@@ -1,21 +1,223 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
-    <TextView
-        android:id="@+id/txtNombreApp"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="choredesianas57"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:orientation="vertical"
+        android:padding="20dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="choredesianas57"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Constructor de redes bayesianas"
+            android:textSize="16sp"
+            android:layout_marginBottom="20dp" />
+
+        <TextView
+            android:id="@+id/txtCantidadNodos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nodos registrados: 0 / 10"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edtNombreNodo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nombre del nodo"
+            android:inputType="textNoSuggestions"
+            android:layout_marginTop="12dp" />
+
+        <EditText
+            android:id="@+id/edtEstadosNodo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Estados: Si, No"
+            android:inputType="text"
+            android:layout_marginTop="8dp" />
+
+        <Button
+            android:id="@+id/btnAgregarNodo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Agregar nodo"
+            android:layout_marginTop="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nodos de la red"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp" />
+
+        <TextView
+            android:id="@+id/txtListaNodos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No hay nodos registrados."
+            android:textSize="16sp"
+            android:padding="12dp" />
+
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Arcos de la red"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nodo padre"
+            android:layout_marginTop="12dp" />
+
+        <Spinner
+            android:id="@+id/spnPadre"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nodo hijo"
+            android:layout_marginTop="8dp" />
+
+        <Spinner
+            android:id="@+id/spnHijo"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
+        <Button
+            android:id="@+id/btnAgregarArco"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Agregar arco"
+            android:layout_marginTop="12dp" />
+
+        <TextView
+            android:id="@+id/txtListaArcos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No hay arcos registrados."
+            android:textSize="16sp"
+            android:padding="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Visualización de la red"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="12dp" />
+
+        <com.choredesianas57.redesbayesianas.VistaRedBayesiana
+            android:id="@+id/vistaRed"
+            android:layout_width="match_parent"
+            android:layout_height="320dp"
+            android:background="#F5F7FC" />
+
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Configuración de tablas CPT"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Selecciona un nodo"
+            android:layout_marginTop="12dp" />
+
+        <Spinner
+            android:id="@+id/spnNodoCpt"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
+        <Button
+            android:id="@+id/btnConfigurarCpt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Configurar CPT"
+            android:layout_marginTop="12dp" />
+
+        <TextView
+            android:id="@+id/txtEstadoCpt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CPT completas: 0 / 0"
+            android:textSize="16sp"
+            android:padding="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Consultas probabilísticas"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Variables de consulta"
+            android:textStyle="bold"
+            android:layout_marginTop="12dp" />
+
+        <LinearLayout
+            android:id="@+id/contenedorConsultas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Evidencias"
+            android:textStyle="bold"
+            android:layout_marginTop="12dp" />
+
+        <LinearLayout
+            android:id="@+id/contenedorEvidencias"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <Button
+            android:id="@+id/btnConsultar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Calcular probabilidades"
+            android:layout_marginTop="12dp" />
+
+        <TextView
+            android:id="@+id/txtResultadoConsulta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No hay consultas realizadas."
+            android:textSize="16sp"
+            android:padding="12dp" />
+    </LinearLayout>
+
+</ScrollView>
