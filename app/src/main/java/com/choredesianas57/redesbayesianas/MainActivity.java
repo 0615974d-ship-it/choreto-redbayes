@@ -17,10 +17,28 @@ import java.util.Map;
 import java.util.LinkedHashMap;
 import android.widget.CheckBox;
 
+import android.content.Intent;
+import android.app.AlertDialog;
+import android.net.Uri;
+
+import org.json.JSONException;
+
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.io.InputStreamReader;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+
 
 public class MainActivity extends Activity {
 
-    private final RedBayesiana red = new RedBayesiana();
+    private RedBayesiana red = new RedBayesiana();
+
+    private static final int SOLICITUD_EXPORTAR = 1001;
+
+    private static final int SOLICITUD_IMPORTAR = 1002;
+
+    private String jsonPendiente;
 
     private EditText edtNombreNodo;
     private EditText edtEstadosNodo;
@@ -97,6 +115,14 @@ public class MainActivity extends Activity {
         Button btnConsultar = findViewById(R.id.btnConsultar);
 
         btnConsultar.setOnClickListener(vista -> realizarConsulta());
+
+        Button btnExportar = findViewById(R.id.btnExportar);
+
+        Button btnImportar = findViewById(R.id.btnImportar);
+
+        btnExportar.setOnClickListener(vista -> exportarRed());
+
+        btnImportar.setOnClickListener(vista -> importarRed());
 
         actualizarPantalla();
     }
@@ -536,5 +562,161 @@ public class MainActivity extends Activity {
         texto.append(String.format(java.util.Locale.US, "%.6f", suma));
 
         txtResultadoConsulta.setText(texto.toString());
+    }
+
+    private void exportarRed() {
+
+        try {
+
+            jsonPendiente = GestorJSON.exportar(red);
+
+            Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+
+            intent.setType("application/json");
+
+            intent.putExtra(Intent.EXTRA_TITLE, "red_bayesiana.json");
+
+            startActivityForResult(intent, SOLICITUD_EXPORTAR);
+
+        } catch (JSONException | IllegalArgumentException | IllegalStateException error) {
+
+            Toast.makeText(this, error.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void importarRed() {
+
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+
+        intent.setType("*/*");
+
+        startActivityForResult(intent, SOLICITUD_IMPORTAR);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode != SOLICITUD_EXPORTAR && requestCode != SOLICITUD_IMPORTAR) {
+
+            return;
+        }
+
+        if (resultCode != RESULT_OK || data == null || data.getData() == null) {
+
+            if (requestCode == SOLICITUD_EXPORTAR) {
+
+                jsonPendiente = null;
+            }
+
+            return;
+        }
+
+        Uri uri = data.getData();
+
+        try {
+
+            if (requestCode == SOLICITUD_EXPORTAR) {
+
+                guardarArchivo(uri);
+
+            } else if (requestCode == SOLICITUD_IMPORTAR) {
+
+                abrirArchivo(uri);
+            }
+
+        } catch (JSONException error) {
+
+            Toast.makeText(this, "Archivo JSON invalido o dañado", Toast.LENGTH_LONG).show();
+
+        } catch (IOException | IllegalArgumentException | IllegalStateException | SecurityException error) {
+
+            Toast.makeText(this, "Error: " + error.getMessage(), Toast.LENGTH_LONG).show();
+
+        } finally {
+
+            if (requestCode == SOLICITUD_EXPORTAR) {
+
+                jsonPendiente = null;
+            }
+        }
+    }
+
+    private void guardarArchivo(Uri uri) throws IOException {
+
+        if (jsonPendiente == null) {
+
+            throw new IllegalStateException("No hay una red para guardar");
+        }
+
+        try (OutputStream salida = getContentResolver().openOutputStream(uri, "wt")) {
+
+            if (salida == null) {
+
+                throw new IOException("No se pudo abrir el archivo");
+            }
+
+            salida.write(jsonPendiente.getBytes(StandardCharsets.UTF_8));
+        }
+
+        Toast.makeText(this, "Red guardada correctamente", Toast.LENGTH_LONG).show();
+    }
+
+    private void abrirArchivo(Uri uri) throws IOException, JSONException {
+
+        StringBuilder contenido = new StringBuilder();
+
+        try (InputStream entrada = getContentResolver().openInputStream(uri)) {
+
+            if (entrada == null) {
+
+                throw new IOException("No se pudo leer el archivo");
+            }
+
+            try (InputStreamReader lector = new InputStreamReader(entrada, StandardCharsets.UTF_8)) {
+
+                char[] buffer = new char[4096];
+
+                int cantidad;
+
+                while ((cantidad = lector.read(buffer)) != -1) {
+
+                    contenido.append(buffer, 0, cantidad);
+                }
+            }
+        }
+
+        RedBayesiana nuevaRed = GestorJSON.importar(contenido.toString());
+
+        if (red.cantidadNodos() > 0) {
+
+            new AlertDialog.Builder(this).setTitle("Importar red").setMessage("La red actual sera reemplazada. ¿Continuar?")
+                    .setPositiveButton("Aceptar", (dialogo, opcion) -> aplicarRedImportada(nuevaRed))
+                    .setNegativeButton("Cancelar", null).show();
+
+        } else {
+
+            aplicarRedImportada(nuevaRed);
+        }
+    }
+
+    private void aplicarRedImportada(RedBayesiana nuevaRed) {
+
+        red = nuevaRed;
+
+        selectoresConsulta.clear();
+
+        selectoresEvidencia.clear();
+
+        actualizarPantalla();
+
+        txtResultadoConsulta.setText("No hay consultas realizadas.");
+
+        Toast.makeText(this, "Red importada correctamente", Toast.LENGTH_LONG).show();
     }
 }

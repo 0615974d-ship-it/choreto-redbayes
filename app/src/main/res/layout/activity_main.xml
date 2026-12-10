@@ -218,6 +218,27 @@
             android:text="No hay consultas realizadas."
             android:textSize="16sp"
             android:padding="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Administración de archivos"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp" />
+
+        <Button
+            android:id="@+id/btnExportar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Guardar red JSON" />
+
+        <Button
+            android:id="@+id/btnImportar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Abrir red JSON" />
+
     </LinearLayout>
 
 </ScrollView>
