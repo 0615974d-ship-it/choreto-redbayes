@@ -112,6 +112,12 @@
             android:text="Agregar arco"
             android:layout_marginTop="12dp" />
 
+        <Button
+            android:id="@+id/btnEditarArco"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Modificar o eliminar arco" />
+
         <TextView
             android:id="@+id/txtListaArcos"
             android:layout_width="match_parent"
@@ -161,6 +167,12 @@
             android:layout_height="wrap_content"
             android:text="Configurar CPT"
             android:layout_marginTop="12dp" />
+
+        <Button
+            android:id="@+id/btnEditarNodo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Editar nodo y estados" />
 
         <TextView
             android:id="@+id/txtEstadoCpt"
@@ -238,6 +250,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Abrir red JSON" />
+
+        <Button
+            android:id="@+id/btnReporte"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Imprimir o generar PDF" />
 
     </LinearLayout>
 

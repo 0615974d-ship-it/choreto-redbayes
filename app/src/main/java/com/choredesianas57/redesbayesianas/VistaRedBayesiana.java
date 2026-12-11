@@ -60,7 +60,14 @@ public class VistaRedBayesiana extends View {
 
         float radioOrbita = espacio * 0.34f;
 
-        float radioNodo = Math.min(24 * densidad, espacio * 0.065f);
+        float radioNodo = Math.min(32 * densidad, espacio * 0.09f);
+
+        if (cantidad > 1) {
+
+            float separacion = (float) (2 * radioOrbita * Math.sin(Math.PI / cantidad));
+
+            radioNodo = Math.min(radioNodo, separacion * 0.38f);
+        }
 
         Map<String, PointF> posiciones = new LinkedHashMap<>();
 
@@ -120,14 +127,15 @@ public class VistaRedBayesiana extends View {
 
             // Ajustar nombres largos al circulo
 
-            if (pincel.measureText(nombre) > radioNodo * 1.7f) {
+            float anchoDisponible = radioNodo * 1.8f;
 
-                while (nombre.length() > 1 && pincel.measureText(nombre + "…") > radioNodo * 1.7f) {
+            float anchoTexto = pincel.measureText(nombre);
 
-                    nombre = nombre.substring(0, nombre.length() - 1);
-                }
+            if (anchoTexto > anchoDisponible) {
 
-                nombre += "…";
+                float proporcion = anchoDisponible / anchoTexto;
+
+                pincel.setTextSize(pincel.getTextSize() * proporcion);
             }
 
             canvas.drawText(nombre, punto.x, punto.y - (pincel.ascent() + pincel.descent()) / 2, pincel);

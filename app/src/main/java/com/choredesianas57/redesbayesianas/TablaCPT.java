@@ -160,4 +160,12 @@ public class TablaCPT {
                 padres.equals(padresActuales) &&
                 estadosOriginales.equals(copiarEstados());
     }
+
+    void copiarFilasA(TablaCPT destino) {
+
+        for (Map.Entry<List<String>, double[]> fila : probabilidades.entrySet()) {
+
+            destino.agregarProbabilidades(fila.getKey(), fila.getValue());
+        }
+    }
 }

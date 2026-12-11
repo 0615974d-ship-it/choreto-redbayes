@@ -144,4 +144,153 @@ public class RedBayesiana {
         }
         return true;
     }
+
+    public RedBayesiana editarNodo(String nombreAnterior, String nombreNuevo, List<String> estadosNuevos) {
+
+        NodoBayesiano anterior = getNodo(nombreAnterior);
+
+        if (anterior == null) {
+
+            throw new IllegalArgumentException("El nodo no existe");
+        }
+
+        NodoBayesiano editado = new NodoBayesiano(nombreNuevo);
+
+        nombreNuevo = editado.getNombre();
+
+        if (!nombreAnterior.equals(nombreNuevo) && nodos.containsKey(nombreNuevo)) {
+
+            throw new IllegalArgumentException("El nombre ya existe");
+        }
+
+        if (estadosNuevos == null || estadosNuevos.size() < 2) {
+
+            throw new IllegalArgumentException("Introduce al menos dos estados");
+        }
+
+        for (String estado : estadosNuevos) {
+
+            editado.agregarEstado(estado);
+        }
+
+        boolean cambioEstados = !anterior.getEstados().equals(editado.getEstados());
+
+        RedBayesiana nuevaRed = new RedBayesiana();
+
+        // Reconstruir los nodos.
+
+        for (NodoBayesiano original : getNodos()) {
+
+            if (original.getNombre().equals(nombreAnterior)) {
+
+                nuevaRed.agregarNodo(editado);
+
+            } else {
+
+                NodoBayesiano copia = new NodoBayesiano(original.getNombre());
+
+                for (String estado : original.getEstados()) {
+
+                    copia.agregarEstado(estado);
+                }
+
+                nuevaRed.agregarNodo(copia);
+            }
+        }
+
+        // Reconstruir los arcos.
+
+        for (NodoBayesiano original : getNodos()) {
+
+            String hijo = original.getNombre();
+
+            String hijoNuevo = hijo.equals(nombreAnterior) ? nombreNuevo : hijo;
+
+            for (String padre : getPadres(hijo)) {
+
+                String padreNuevo = padre.equals(nombreAnterior) ? nombreNuevo : padre;
+
+                nuevaRed.agregarArco(padreNuevo, hijoNuevo);
+            }
+        }
+
+        // Conservar las CPT que siguen siendo validas.
+
+        for (NodoBayesiano original : getNodos()) {
+
+            String nombre = original.getNombre();
+
+            boolean afectado = cambioEstados && (nombre.equals(nombreAnterior) || getPadres(nombre).contains(nombreAnterior));
+
+            if (afectado) {
+
+                continue;
+            }
+
+            TablaCPT tablaOriginal;
+
+            try {
+
+                tablaOriginal = getCPT(nombre);
+
+            } catch (IllegalStateException error) {
+
+                continue;
+            }
+
+            String destino = nombre.equals(nombreAnterior) ? nombreNuevo : nombre;
+
+            TablaCPT tablaNueva = nuevaRed.crearCPT(destino);
+
+            tablaOriginal.copiarFilasA(tablaNueva);
+        }
+
+        return nuevaRed;
+    }
+
+    public void eliminarArco(String padre, String hijo) {
+
+        List<String> lista = padres.get(hijo);
+
+        if (lista == null || !lista.remove(padre)) {
+
+            throw new IllegalArgumentException("El arco no existe");
+        }
+
+        tablasCPT.remove(hijo);
+    }
+
+    public void reemplazarArco(String padreAnterior, String hijoAnterior, String padreNuevo, String hijoNuevo) {
+
+        List<String> lista = padres.get(hijoAnterior);
+
+        if (lista == null || !lista.contains(padreAnterior)) {
+
+            throw new IllegalArgumentException("El arco original no existe");
+        }
+
+        if (padreAnterior.equals(padreNuevo) && hijoAnterior.equals(hijoNuevo)) {
+
+            return;
+        }
+
+        int posicion = lista.indexOf(padreAnterior);
+
+        lista.remove(posicion);
+
+        try {
+
+            agregarArco(padreNuevo, hijoNuevo);
+
+        } catch (IllegalArgumentException error) {
+
+            lista.add(posicion, padreAnterior);
+
+            throw error;
+        }
+
+        tablasCPT.remove(hijoAnterior);
+
+        tablasCPT.remove(hijoNuevo);
+    }
 }
