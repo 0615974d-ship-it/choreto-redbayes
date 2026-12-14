@@ -119,5 +119,4 @@ public class TablaCPTTest {
         assertEquals(2, cpt.cantidadFilasRegistradas());
         assertTrue(cpt.esCompleta());
     }
-
 }

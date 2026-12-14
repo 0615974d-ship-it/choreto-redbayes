@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Forward-Backward"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Modelos ocultos de Markov"
+            android:textSize="18sp"
+            android:layout_marginBottom="20dp" />
+
+        <EditText
+            android:id="@+id/edtEstadosHMM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Estados ocultos"
+            android:inputType="textNoSuggestions" />
+
+        <EditText
+            android:id="@+id/edtObservacionesHMM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Observaciones posibles"
+            android:inputType="textNoSuggestions" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Matriz de transicion A" />
+
+        <EditText
+            android:id="@+id/edtTransicion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Una fila por renglon"
+            android:inputType="textMultiLine|textNoSuggestions"
+            android:minLines="3" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Matriz de emision B" />
+
+        <EditText
+            android:id="@+id/edtEmision"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Una fila por renglon"
+            android:inputType="textMultiLine|textNoSuggestions"
+            android:minLines="3" />
+
+        <EditText
+            android:id="@+id/edtInicial"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Distribucion inicial"
+            android:inputType="textNoSuggestions" />
+
+        <EditText
+            android:id="@+id/edtSecuencia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Secuencia de observaciones"
+            android:inputType="textNoSuggestions" />
+
+        <Button
+            android:id="@+id/btnEjemploHMM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cargar ejemplo" />
+
+        <Button
+            android:id="@+id/btnCalcularHMM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Calcular Forward-Backward" />
+
+        <Button
+            android:id="@+id/btnLimpiarHMM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Limpiar modelo" />
+
+        <TextView
+            android:id="@+id/txtResultadoHMM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sin resultados"
+            android:textSize="16sp"
+            android:textIsSelectable="true"
+            android:layout_marginTop="20dp" />
+
+    </LinearLayout>
+
+</ScrollView>

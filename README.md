@@ -76,7 +76,7 @@ Cada fila CPT contiene `estadosPadres` y `probabilidades`, respetando el orden d
 
 ## Pruebas y resultados
 
-- 108 pruebas unitarias exitosas.
+- 118 pruebas unitarias exitosas.
 - 0 pruebas fallidas.
 - Compilación exitosa.
 
@@ -102,6 +102,30 @@ Pendientes:
 - Recopilación de evidencias.
 - Manual de usuario en PDF.
 - Memoria técnica en PDF.
+
+
+## Modelos ocultos de Markov (HMM)
+
+La aplicación incorpora un menú principal para acceder a los siguientes módulos:
+
+- Redes bayesianas: eliminación de variables.
+- Forward-Backward: evaluación de secuencias.
+- Viterbi: pendiente de implementación.
+- Baum-Welch: pendiente de implementación.
+
+El módulo Forward-Backward permite introducir estados ocultos, observaciones, matrices de transición y emisión, distribución inicial y secuencias de observaciones.
+
+Presenta las matrices alfa y beta, así como la probabilidad final calculada por ambos algoritmos.
+
+## Pruebas HMM
+
+Se incorporaron 10 pruebas unitarias para comprobar los algoritmos Forward y Backward y la validación de datos.
+
+Resultado matemático de referencia del ejemplo incluido:
+
+- Forward: 0.033612.
+- Backward: 0.033612.
+
 
 ## Autor
 

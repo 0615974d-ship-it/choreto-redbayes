@@ -240,6 +240,12 @@
             android:layout_marginTop="24dp" />
 
         <Button
+            android:id="@+id/btnNuevaRed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Crear nueva red" />
+
+        <Button
             android:id="@+id/btnExportar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

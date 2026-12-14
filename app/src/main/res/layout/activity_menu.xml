@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:fitsSystemWindows="true"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="choredesianas57"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:gravity="center" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Modelos Probabilistas"
+        android:textSize="18sp"
+        android:gravity="center"
+        android:layout_marginBottom="32dp" />
+
+    <Button
+        android:id="@+id/btnRedesBayesianas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Redes Bayesianas"
+        android:minHeight="64dp" />
+
+    <Button
+        android:id="@+id/btnForwardBackward"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Forward-Backward"
+        android:minHeight="64dp"
+        android:layout_marginTop="12dp" />
+
+    <Button
+        android:id="@+id/btnViterbi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Viterbi - Proximamente"
+        android:minHeight="64dp"
+        android:layout_marginTop="12dp" />
+
+    <Button
+        android:id="@+id/btnBaumWelch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Baum-Welch - Proximamente"
+        android:minHeight="64dp"
+        android:layout_marginTop="12dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Juan Carlos Mora Torres"
+        android:gravity="center"
+        android:layout_marginTop="32dp" />
+
+</LinearLayout>
