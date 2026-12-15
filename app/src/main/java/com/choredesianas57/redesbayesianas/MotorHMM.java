@@ -86,4 +86,73 @@ public class MotorHMM {
         }
         return probabilidad;
     }
+    public static class ResultadoViterbi {
+        public final double[][] delta;
+        public final int[][] psi;
+        public final String[] trayectoria;
+        public final double probabilidad;
+
+        public ResultadoViterbi(double[][] delta, int[][] psi, String[] trayectoria, double probabilidad) {
+            this.delta = delta;
+            this.psi = psi;
+            this.trayectoria = trayectoria;
+            this.probabilidad = probabilidad;
+        }
+    }
+    public ResultadoViterbi calcularViterbi(String[] secuencia) {
+        int[] observaciones = convertirSecuencia(secuencia);
+        int N = modelo.cantidadEstados();
+        int T = observaciones.length;
+        double[][] delta = new double[T][N];
+        int[][] psi = new int[T][N];
+
+        // 1. Inicializacion
+        for (int i = 0; i < N; i++) {delta[0][i] = modelo.getInicial(i) * modelo.getEmision(i, observaciones[0]);
+            psi[0][i] = -1;
+        }
+
+        // 2. Recursion
+        for (int t = 1; t < T; t++) {
+            for (int j = 0; j < N; j++) {
+                double maximo = -1.0;
+                int mejorEstado = 0;
+                for (int i = 0; i < N; i++) {
+                    double valor = delta[t - 1][i] * modelo.getTransicion(i, j);
+                    if (valor > maximo) {
+                        maximo = valor;
+                        mejorEstado = i;
+                    }
+                }
+                delta[t][j] = maximo * modelo.getEmision(j, observaciones[t]);
+                psi[t][j] = mejorEstado;
+            }
+        }
+
+        // 3. Terminacion
+        double probabilidad = -1.0;
+        int ultimoEstado = 0;
+        for (int i = 0; i < N; i++) {
+            if (delta[T - 1][i] > probabilidad) {
+                probabilidad = delta[T - 1][i];
+                ultimoEstado = i;
+            }
+        }
+
+        if (probabilidad <= 0.0) {
+            throw new IllegalArgumentException("Secuencia imposible o perdida " + "de precision numerica");
+        }
+
+        // 4. Retroceso
+        int[] indices = new int[T];
+        indices[T - 1] = ultimoEstado;
+        for (int t = T - 2; t >= 0; t--) {
+            indices[t] = psi[t + 1][indices[t + 1]];
+        }
+        String[] estados = modelo.getEstados();
+        String[] trayectoria = new String[T];
+        for (int t = 0; t < T; t++) {
+            trayectoria[t] = estados[indices[t]];
+        }
+        return new ResultadoViterbi(delta, psi, trayectoria, probabilidad);
+    }
 }

@@ -127,6 +127,15 @@ Resultado matemático de referencia del ejemplo incluido:
 - Backward: 0.033612.
 
 
+## Estado de los algoritmos
+
+- Eliminación de variables: implementado con interfaz gráfica.
+- Forward-Backward: implementado con interfaz gráfica.
+- Gamma: cálculo de probabilidades posteriores por tiempo.
+- Viterbi: implementación preliminar en código fuente, sin interfaz gráfica ni validación específica.
+- Baum-Welch: pendiente de implementación.
+
+
 ## Autor
 
 Juan Carlos Mora Torres.
