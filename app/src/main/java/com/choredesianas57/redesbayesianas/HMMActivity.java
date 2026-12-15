@@ -76,10 +76,21 @@ public class HMMActivity extends Activity {
             double forward = motor.probabilidadForward(secuencia);
             double backward = motor.probabilidadBackward(secuencia);
             StringBuilder resultado = new StringBuilder();
-            resultado.append("MATRIZ FORWARD (ALFA)\n\n");
-            agregarMatriz(resultado, alfa, estados, secuencia);
-            resultado.append("\nMATRIZ BACKWARD (BETA)\n\n");
-            agregarMatriz(resultado, beta, estados, secuencia);
+            EditText campoPaso = findViewById(R.id.edtPasoHMM);
+            String textoPaso = campoPaso.getText().toString().trim();
+            int inicio = 0;
+            int fin = secuencia.length;
+            if (!textoPaso.isEmpty()) {
+                int paso = Integer.parseInt(textoPaso);
+                if (paso < 1 || paso > secuencia.length) {
+                    throw new IllegalArgumentException("El tiempo debe estar entre 1 y " + secuencia.length);
+                }
+                inicio = paso - 1;
+                fin = paso;
+            }
+            for (int t = inicio; t < fin; t++) {
+                agregarPaso(resultado, alfa, beta, estados, secuencia, t);
+            }
             resultado.append("\nPROBABILIDAD FINAL\n\n");
             resultado.append("Forward: ").append(formato(forward)).append("\n");
             resultado.append("Backward: ").append(formato(backward)).append("\n");
@@ -125,6 +136,7 @@ public class HMMActivity extends Activity {
         edtInicial.setText("0.6, 0.4");
         edtSecuencia.setText("O1, O2, O3");
         txtResultado.setText("Sin resultados");
+        ((EditText) findViewById(R.id.edtPasoHMM)).setText("");
     }
 
     private void limpiar() {
@@ -135,5 +147,30 @@ public class HMMActivity extends Activity {
         edtInicial.setText("");
         edtSecuencia.setText("");
         txtResultado.setText("Sin resultados");
+        ((EditText) findViewById(R.id.edtPasoHMM)).setText("");
+    }
+    private void agregarPaso(StringBuilder texto, double[][] alfa, double[][] beta, String[] estados, String[] secuencia, int t) {
+        texto.append("\nTIEMPO ").append(t + 1);
+        texto.append("\nObservacion: ").append(secuencia[t]).append("\n\n");
+        double sumaAlfa = 0.0;
+        double sumaProducto = 0.0;
+        for (int i = 0; i < estados.length; i++) {
+            sumaAlfa += alfa[t][i];
+            sumaProducto += alfa[t][i] * beta[t][i];
+        }
+        for (int i = 0; i < estados.length; i++) {
+            texto.append(estados[i]).append("\n");
+            texto.append("Alfa: ").append(formato(alfa[t][i])).append("\n");
+            texto.append("Beta: ").append(formato(beta[t][i])).append("\n");
+            if (sumaProducto > 0) {
+                double gamma = alfa[t][i] * beta[t][i] / sumaProducto;
+                texto.append("Gamma: ").append(formato(gamma)).append("\n");
+            } else {
+                texto.append("Gamma: No definida\n");
+            }
+            texto.append("\n");
+        }
+        texto.append("Probabilidad acumulada hasta t: ").append(formato(sumaAlfa)).append("\n");
+        texto.append("Probabilidad de la secuencia completa: ").append(formato(sumaProducto)).append("\n");
     }
 }

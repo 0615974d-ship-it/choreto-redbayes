@@ -87,6 +87,13 @@
             android:layout_height="wrap_content"
             android:text="Cargar ejemplo" />
 
+        <EditText
+            android:id="@+id/edtPasoHMM"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Tiempo t (vacio para mostrar todos)"
+            android:inputType="number" />
+
         <Button
             android:id="@+id/btnCalcularHMM"
             android:layout_width="match_parent"
