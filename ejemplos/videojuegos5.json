@@ -1,0 +1,188 @@
+{
+    "formato": "choredesianas57-1",
+    "nodos": [
+        {
+            "nombre": "Descuento (D)",
+            "estados": [
+                "0",
+                "1"
+            ],
+            "padres": [],
+            "cpt": [
+                {
+                    "estadosPadres": [],
+                    "probabilidades": [
+                        0.3,
+                        0.7
+                    ]
+                }
+            ]
+        },
+        {
+            "nombre": "Reseñas (R)",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [],
+            "cpt": [
+                {
+                    "estadosPadres": [],
+                    "probabilidades": [
+                        0.4,
+                        0.6
+                    ]
+                }
+            ]
+        },
+        {
+            "nombre": "Tráiler viral (T)",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [],
+            "cpt": [
+                {
+                    "estadosPadres": [],
+                    "probabilidades": [
+                        0.25,
+                        0.75
+                    ]
+                }
+            ]
+        },
+        {
+            "nombre": "Ventas altas (V)",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [
+                "Descuento (D)",
+                "Reseñas (R)",
+                "Tráiler viral (T)"
+            ],
+            "cpt": [
+                {
+                    "estadosPadres": [
+                        "0",
+                        "1",
+                        "1"
+                    ],
+                    "probabilidades": [
+                        0.85,
+                        0.15
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "0",
+                        "1",
+                        "0"
+                    ],
+                    "probabilidades": [
+                        0.55,
+                        0.45
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "0",
+                        "0",
+                        "1"
+                    ],
+                    "probabilidades": [
+                        0.45,
+                        0.55
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "0",
+                        "0",
+                        "0"
+                    ],
+                    "probabilidades": [
+                        0.1,
+                        0.9
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "1",
+                        "1",
+                        "1"
+                    ],
+                    "probabilidades": [
+                        0.95,
+                        0.05
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "1",
+                        "1",
+                        "0"
+                    ],
+                    "probabilidades": [
+                        0.8,
+                        0.2
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "1",
+                        "0",
+                        "1"
+                    ],
+                    "probabilidades": [
+                        0.7,
+                        0.3
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "1",
+                        "0",
+                        "0"
+                    ],
+                    "probabilidades": [
+                        0.35,
+                        0.65
+                    ]
+                }
+            ]
+        },
+        {
+            "nombre": "Top 10 (K)",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [
+                "Ventas altas (V)"
+            ],
+            "cpt": [
+                {
+                    "estadosPadres": [
+                        "1"
+                    ],
+                    "probabilidades": [
+                        0.9,
+                        0.1
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "0"
+                    ],
+                    "probabilidades": [
+                        0.15,
+                        0.85
+                    ]
+                }
+            ]
+        }
+    ]
+}

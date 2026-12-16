@@ -1,0 +1,122 @@
+{
+    "formato": "choredesianas57-1",
+    "nodos": [
+        {
+            "nombre": "Lesión",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [],
+            "cpt": [
+                {
+                    "estadosPadres": [],
+                    "probabilidades": [
+                        0.2,
+                        0.8
+                    ]
+                }
+            ]
+        },
+        {
+            "nombre": "Buena forma",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [
+                "Lesión"
+            ],
+            "cpt": [
+                {
+                    "estadosPadres": [
+                        "1"
+                    ],
+                    "probabilidades": [
+                        0.4,
+                        0.6
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "0"
+                    ],
+                    "probabilidades": [
+                        0.75,
+                        0.25
+                    ]
+                }
+            ]
+        },
+        {
+            "nombre": "Gana",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [
+                "Buena forma",
+                "Rival fuerte"
+            ],
+            "cpt": [
+                {
+                    "estadosPadres": [
+                        "1",
+                        "1"
+                    ],
+                    "probabilidades": [
+                        0.55,
+                        0.45
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "1",
+                        "0"
+                    ],
+                    "probabilidades": [
+                        0.85,
+                        0.15
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "0",
+                        "1"
+                    ],
+                    "probabilidades": [
+                        0.2,
+                        0.8
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "0",
+                        "0"
+                    ],
+                    "probabilidades": [
+                        0.5,
+                        0.5
+                    ]
+                }
+            ]
+        },
+        {
+            "nombre": "Rival fuerte",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [],
+            "cpt": [
+                {
+                    "estadosPadres": [],
+                    "probabilidades": [
+                        0.5,
+                        0.5
+                    ]
+                }
+            ]
+        }
+    ]
+}

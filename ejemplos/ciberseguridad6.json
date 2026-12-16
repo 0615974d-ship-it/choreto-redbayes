@@ -1,0 +1,182 @@
+{
+    "formato": "choredesianas57-1",
+    "nodos": [
+        {
+            "nombre": "Phishing (P)",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [],
+            "cpt": [
+                {
+                    "estadosPadres": [],
+                    "probabilidades": [
+                        0.3,
+                        0.7
+                    ]
+                }
+            ]
+        },
+        {
+            "nombre": "Sin parches (V)",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [],
+            "cpt": [
+                {
+                    "estadosPadres": [],
+                    "probabilidades": [
+                        0.4,
+                        0.6
+                    ]
+                }
+            ]
+        },
+        {
+            "nombre": "Infección (I)",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [
+                "Phishing (P)",
+                "Sin parches (V)"
+            ],
+            "cpt": [
+                {
+                    "estadosPadres": [
+                        "1",
+                        "1"
+                    ],
+                    "probabilidades": [
+                        0.85,
+                        0.15
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "1",
+                        "0"
+                    ],
+                    "probabilidades": [
+                        0.5,
+                        0.5
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "0",
+                        "1"
+                    ],
+                    "probabilidades": [
+                        0.3,
+                        0.7
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "0",
+                        "0"
+                    ],
+                    "probabilidades": [
+                        0.02,
+                        0.98
+                    ]
+                }
+            ]
+        },
+        {
+            "nombre": "Cifrado (C)",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [
+                "Infección (I)"
+            ],
+            "cpt": [
+                {
+                    "estadosPadres": [
+                        "1"
+                    ],
+                    "probabilidades": [
+                        0.8,
+                        0.2
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "0"
+                    ],
+                    "probabilidades": [
+                        0.03,
+                        0.97
+                    ]
+                }
+            ]
+        },
+        {
+            "nombre": "Tráfico C2 (T)",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [
+                "Infección (I)"
+            ],
+            "cpt": [
+                {
+                    "estadosPadres": [
+                        "1"
+                    ],
+                    "probabilidades": [
+                        0.7,
+                        0.3
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "0"
+                    ],
+                    "probabilidades": [
+                        0.05,
+                        0.95
+                    ]
+                }
+            ]
+        },
+        {
+            "nombre": "Pérdida (L)",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [
+                "Cifrado (C)"
+            ],
+            "cpt": [
+                {
+                    "estadosPadres": [
+                        "1"
+                    ],
+                    "probabilidades": [
+                        0.6,
+                        0.4
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "0"
+                    ],
+                    "probabilidades": [
+                        0.01,
+                        0.99
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,82 @@
+{
+    "formato": "choredesianas57-1",
+    "nodos": [
+        {
+            "nombre": "Phishing",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [],
+            "cpt": [
+                {
+                    "estadosPadres": [],
+                    "probabilidades": [
+                        0.3,
+                        0.7
+                    ]
+                }
+            ]
+        },
+        {
+            "nombre": "Credenciales",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [
+                "Phishing"
+            ],
+            "cpt": [
+                {
+                    "estadosPadres": [
+                        "1"
+                    ],
+                    "probabilidades": [
+                        0.4,
+                        0.6
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "0"
+                    ],
+                    "probabilidades": [
+                        0.02,
+                        0.98
+                    ]
+                }
+            ]
+        },
+        {
+            "nombre": "Acceso",
+            "estados": [
+                "1",
+                "0"
+            ],
+            "padres": [
+                "Credenciales"
+            ],
+            "cpt": [
+                {
+                    "estadosPadres": [
+                        "1"
+                    ],
+                    "probabilidades": [
+                        0.7,
+                        0.3
+                    ]
+                },
+                {
+                    "estadosPadres": [
+                        "0"
+                    ],
+                    "probabilidades": [
+                        0.01,
+                        0.99
+                    ]
+                }
+            ]
+        }
+    ]
+}

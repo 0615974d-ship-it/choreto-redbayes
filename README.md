@@ -93,15 +93,14 @@ Ejemplos preparados para las pruebas integrales:
 Los valores anteriores corresponden a resultados matemáticos de referencia.
 
 ## Estado del proyecto
+- Implementación de redes bayesianas mediante eliminación de variables.
+- Consultas individuales y conjuntas con evidencia.
+- Importación y exportación de archivos JSON.
+- Implementación de Forward, Backward y Gamma.
+- Implementación preliminar de Viterbi sin interfaz gráfica.
+- Baum-Welch pendiente de implementación.
+- Compilación y ejecución de pruebas unitarias exitosas.
 
-Implementación en etapa de validación final.
-
-Pendientes:
-
-- Ejecución integral de las cinco redes en Android.
-- Recopilación de evidencias.
-- Manual de usuario en PDF.
-- Memoria técnica en PDF.
 
 
 ## Modelos ocultos de Markov (HMM)
